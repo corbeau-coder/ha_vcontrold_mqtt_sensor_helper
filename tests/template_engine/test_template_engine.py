@@ -1,6 +1,6 @@
 import pytest
 from src.modules.xml_parser.xml_parser import CommandElement
-from src.modules.template_engine.template_engine import YamlRenderer
+from src.modules.template_engine.template_engine import YamlRenderer, FileStorer
 
 
 import xml.etree.ElementTree as ET
@@ -20,7 +20,14 @@ def test_yaml_samples(sample_yaml, tmpl_path, input_list):
     assert test_output == sample
 
 
+@pytest.fixture
+def FileFakeStorer(FileStorer):
+    def store(self, path: str, elements: list):
+        raise IOError
+
 def test_yaml_write_file():
+    
     #exception
+    
     #write file, check output
     pass
